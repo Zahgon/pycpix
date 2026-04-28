@@ -19,9 +19,7 @@ def parse_xsboolean(value):
 
 def encode_bool(value):
     """Encode booleans to produce valid XML"""
-    if value:
-        return "true"
-    return "false"
+    pass
 
 
 class KeyPeriodFilter(CPIXComparableBase):
@@ -36,9 +34,7 @@ class KeyPeriodFilter(CPIXComparableBase):
 
     def element(self):
         """Returns XML element"""
-        el = etree.Element("KeyPeriodFilter")
-        el.set("periodId", str(self.period_id))
-        return el
+        pass
 
     @staticmethod
     def parse(xml):
@@ -65,9 +61,7 @@ class LabelFilter(CPIXComparableBase):
 
     def element(self):
         """Returns XML element"""
-        el = etree.Element("LabelFilter")
-        el.set("label", str(self.label))
-        return el
+        pass
 
     @staticmethod
     def parse(xml):
@@ -105,20 +99,7 @@ class VideoFilter(CPIXComparableBase):
 
     def element(self):
         """Returns XML element"""
-        el = etree.Element("VideoFilter")
-        if self.min_pixels is not None:
-            el.set("minPixels", str(self.min_pixels))
-        if self.max_pixels is not None:
-            el.set("maxPixels", str(self.max_pixels))
-        if self.hdr is not None:
-            el.set("hdr", encode_bool(self.hdr))
-        if self.wcg is not None:
-            el.set("wcg", encode_bool(self.wcg))
-        if self.min_fps is not None:
-            el.set("minFps", str(self.min_fps))
-        if self.max_fps is not None:
-            el.set("maxFps", str(self.max_fps))
-        return el
+        pass
 
     @staticmethod
     def parse(xml):
@@ -165,12 +146,7 @@ class AudioFilter(CPIXComparableBase):
 
     def element(self):
         """Returns XML element"""
-        el = etree.Element("AudioFilter")
-        if self.min_channels:
-            el.set("minChannels", str(self.min_channels))
-        if self.max_channels:
-            el.set("maxChannels", str(self.max_channels))
-        return el
+        pass
 
     @staticmethod
     def parse(xml):
@@ -205,12 +181,7 @@ class BitrateFilter(CPIXComparableBase):
 
     def element(self):
         """Returns XML element"""
-        el = etree.Element("BitrateFilter")
-        if self.min_bitrate:
-            el.set("minBitrate", str(self.min_bitrate))
-        if self.max_bitrate:
-            el.set("maxBitrate", str(self.max_bitrate))
-        return el
+        pass
 
     @staticmethod
     def parse(xml):

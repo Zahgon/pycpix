@@ -40,116 +40,62 @@ class CPIX(CPIXComparableBase):
 
     @property
     def content_keys(self):
-        return self._content_keys
+        pass
 
     @content_keys.setter
     def content_keys(self, content_keys):
-        if isinstance(content_keys, ContentKeyList):
-            self._content_keys = content_keys
-        else:
-            raise TypeError("content_keys should be a ContentKeyList")
+        pass
 
     @property
     def drm_systems(self):
-        return self._drm_systems
+        pass
 
     @drm_systems.setter
     def drm_systems(self, drm_systems):
-        if isinstance(drm_systems, DRMSystemList):
-            self._drm_systems = drm_systems
-        else:
-            raise TypeError("drm_systems should be a DRMSystemList")
+        pass
 
     @property
     def usage_rules(self):
-        return self._usage_rules
+        pass
 
     @usage_rules.setter
     def usage_rules(self, usage_rules):
-        if isinstance(usage_rules, UsageRuleList):
-            self._usage_rules = usage_rules
-        else:
-            raise TypeError("usage_rules should be a UsageRuleList")
+        pass
 
     @property
     def periods(self):
-        return self._periods
+        pass
 
     @periods.setter
     def periods(self, periods):
-        if isinstance(periods, PeriodList):
-            self._periods = periods
-        else:
-            raise TypeError("periods should be a PeriodList")
+        pass
 
     @property
     def content_id(self):
-        return self._content_id
+        pass
 
     @content_id.setter
     def content_id(self, content_id):
-        if isinstance(content_id, str):
-            self._content_id = content_id
-        elif content_id is None:
-            self._content_id = None
-        else:
-            raise TypeError("content_id should be a string")
+        pass
 
     @property
     def version(self):
-        return self._version
+        pass
 
     @version.setter
     def version(self, version):
-        if isinstance(version, str):
-            self._version = version
-        elif version is None:
-            self._version = None
-        else:
-            raise TypeError("version should be a string")
+        pass
 
     @property
     def delivery_datas(self):
-        return self._delivery_datas
+        pass
 
     @delivery_datas.setter
     def delivery_datas(self, delivery_datas):
-        if isinstance(delivery_datas, DeliveryDataList):
-            self._delivery_datas = delivery_datas
-        else:
-            raise TypeError("delivery_datas should be a DeliveryDataList")
+        pass
 
     def element(self):
-        el = etree.Element("CPIX", nsmap=NSMAP)
-        el.set("{{{xsi}}}schemaLocation".format(
-            xsi=XSI), "urn:dashif:org:cpix cpix.xsd")
-        if (self.content_id is not None and
-                isinstance(self.content_id, str)):
-            el.set("contentId", self.content_id)
-        if (self.version is not None and
-                isinstance(self.version, str)):
-            el.set("version", self.version)
-        if (self.delivery_datas is not None and
-                isinstance(self.delivery_datas, DeliveryDataList) and
-                len(self.delivery_datas) > 0):
-            el.append(self.delivery_datas.element())
-        if (self.content_keys is not None and
-                isinstance(self.content_keys, ContentKeyList) and
-                len(self.content_keys) > 0):
-            el.append(self.content_keys.element())
-        if (self.drm_systems is not None and
-                isinstance(self.drm_systems, DRMSystemList) and
-                len(self.drm_systems) > 0):
-            el.append(self.drm_systems.element())
-        if (self.periods is not None and
-                isinstance(self.periods, PeriodList) and
-                len(self.periods) > 0):
-            el.append(self.periods.element())
-        if (self.usage_rules is not None and
-                isinstance(self.usage_rules, UsageRuleList) and
-                len(self.usage_rules) > 0):
-            el.append(self.usage_rules.element())
-        return el
+        pass
 
     @staticmethod
     def parse(xml):
@@ -188,54 +134,19 @@ class CPIX(CPIXComparableBase):
         """
         Checks each usage rule references a valid content key
         """
-        keys = [key.kid for key in self.content_keys]
-        errors = []
-
-        for usage_rule in self.usage_rules:
-            if usage_rule.kid not in keys:
-                errors.append(
-                    "usage rule references missing kid: {kid}".format(
-                        kid=usage_rule.kid))
-        if len(errors) == 0:
-            return (True, errors)
-        else:
-            return (False, errors)
+        pass
 
     def check_drm_systems(self):
         """
         Checks each drm system references a valid content key
         """
-        keys = [key.kid for key in self.content_keys]
-        errors = []
-
-        for drm_system in self.drm_systems:
-            if drm_system.kid not in keys:
-                errors.append(
-                    "DRM system references missing kid: {kid}".format(
-                        kid=drm_system.kid))
-        if len(errors) == 0:
-            return (True, errors)
-        else:
-            return (False, errors)
+        pass
 
     def check_period_filters(self):
         """
         Checks each period filter references a valid period
         """
-        periods = [period.id for period in self.periods]
-        errors = []
-
-        for usage_rule in self.usage_rules:
-            for filter in usage_rule:
-                if (isinstance(filter, KeyPeriodFilter) and
-                        filter.period_id not in periods):
-                    errors.append(
-                        "period filter references missing period: {id}".format(
-                            id=filter.period_id))
-        if len(errors) == 0:
-            return (True, errors)
-        else:
-            return (False, errors)
+        pass
 
     def validate_content(self):
         """
@@ -244,12 +155,4 @@ class CPIX(CPIXComparableBase):
             drm systems must reference a valid content key
             period filters in usage rules must reference a valid period
         """
-        errors = []
-        errors += self.check_usage_rules()[1]
-        errors += self.check_drm_systems()[1]
-        errors += self.check_period_filters()[1]
-
-        if len(errors) == 0:
-            return (True, errors)
-        else:
-            return (False, errors)
+        pass

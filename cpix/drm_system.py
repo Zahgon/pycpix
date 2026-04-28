@@ -9,14 +9,10 @@ class DRMSystemList(CPIXListBase):
     """List of DRMSystems"""
 
     def check(self, value):
-        if not isinstance(value, DRMSystem):
-            raise TypeError("{} is not a DRMSystem".format(value))
+        pass
 
     def element(self):
-        el = etree.Element("DRMSystemList")
-        for drm_system in self:
-            el.append(drm_system.element())
-        return el
+        pass
 
     @staticmethod
     def parse(xml):
@@ -77,130 +73,55 @@ class DRMSystem(CPIXComparableBase):
 
     @property
     def kid(self):
-        return self._kid
+        pass
 
     @kid.setter
     def kid(self, kid):
-        if isinstance(kid, str):
-            self._kid = uuid.UUID(kid)
-        elif isinstance(kid, uuid.UUID):
-            self._kid = kid
-        else:
-            raise TypeError("kid should be a uuid")
+        pass
 
     @property
     def system_id(self):
-        return self._system_id
+        pass
 
     @system_id.setter
     def system_id(self, system_id):
-        tmp_system_id = None
-        if isinstance(system_id, str):
-            tmp_system_id = uuid.UUID(system_id)
-        elif isinstance(system_id, uuid.UUID):
-            tmp_system_id = system_id
-        else:
-            raise TypeError("system_id should be a uuid")
-
-        if tmp_system_id in VALID_SYSTEM_IDS:
-            self._system_id = tmp_system_id
-        else:
-            raise ValueError("system_id is unknown")
+        pass
 
     @property
     def pssh(self):
-        return self._pssh
+        pass
 
     @pssh.setter
     def pssh(self, pssh):
-        if isinstance(pssh, (str, bytes)):
-            try:
-                b64decode(pssh)
-            except BinasciiError:
-                raise ValueError("pssh is not a valid base64 string")
-            self._pssh = pssh
-        else:
-            raise TypeError("pssh should be a base64 string")
+        pass
 
     @property
     def content_protection_data(self):
-        return self._content_protection_data
+        pass
 
     @content_protection_data.setter
     def content_protection_data(self, content_protection_data):
-        if isinstance(content_protection_data, str):
-            try:
-                b64decode(content_protection_data)
-            except BinasciiError:
-                raise ValueError(
-                    "content_protection_data is not a valid base64 string"
-                )
-            self._content_protection_data = content_protection_data
-        else:
-            raise TypeError("content_protection_data must be a base64 string")
+        pass
 
     @property
     def hls_signaling_data(self):
-        return self._hls_signaling_data
+        pass
 
     @hls_signaling_data.setter
     def hls_signaling_data(self, hls_signaling_data):
-        if isinstance(hls_signaling_data, (str, bytes)):
-            try:
-                b64decode(hls_signaling_data)
-            except BinasciiError:
-                raise ValueError(
-                    "hls_signaling_data is not a valid base64 string"
-                )
-            self._hls_signaling_data = hls_signaling_data
-        else:
-            raise TypeError("hls_signaling_data should be a base64 string")
+        pass
 
     @property
     def hls_signaling_data_master(self):
-        return self._hls_signaling_data_master
+        pass
 
     @hls_signaling_data_master.setter
     def hls_signaling_data_master(self, hls_signaling_data_master):
-        if isinstance(hls_signaling_data_master, (str, bytes)):
-            try:
-                b64decode(hls_signaling_data_master)
-            except BinasciiError:
-                raise ValueError(
-                    "hls_signaling_data_master is not a valid base64 string"
-                )
-            self._hls_signaling_data_master = hls_signaling_data_master
-        else:
-            raise TypeError(
-                "hls_signaling_data_master should be a base64 string"
-            )
+        pass
 
     def element(self):
         """Returns XML element"""
-        el = etree.Element("DRMSystem")
-        if self.kid is not None:
-            el.set("kid", str(self.kid))
-        if self.system_id is not None:
-            el.set("systemId", str(self.system_id))
-        if self.pssh is not None:
-            pssh_element = etree.Element("PSSH")
-            pssh_element.text = self.pssh
-            el.append(pssh_element)
-        if self.content_protection_data is not None:
-            cpd_element = etree.Element("ContentProtectionData")
-            cpd_element.text = self.content_protection_data
-            el.append(cpd_element)
-        if self.hls_signaling_data is not None:
-            hls_element = etree.Element("HLSSignalingData")
-            hls_element.set("playlist", "media")
-            hls_element.text = self.hls_signaling_data
-            el.append(hls_element)
-        if self.hls_signaling_data_master is not None:
-            hls_element = etree.Element("HLSSignalingData")
-            hls_element.set("playlist", "master")
-            hls_element.text = self.hls_signaling_data_master
-            el.append(hls_element)
-        return el
+        pass
 
     @staticmethod
     def parse(xml):

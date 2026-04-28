@@ -11,14 +11,10 @@ class DeliveryDataList(CPIXListBase):
     """List of DeliveryDatas"""
 
     def check(self, value):
-        if not isinstance(value, DeliveryData):
-            raise TypeError("{} is not a DeliveryData".format(value))
+        pass
 
     def element(self):
-        el = etree.Element("DeliveryDataList", nsmap=NSMAP)
-        for delivery_data in self:
-            el.append(delivery_data.element())
-        return el
+        pass
 
     @staticmethod
     def parse(xml):
@@ -51,31 +47,15 @@ class DeliveryKey():
 
     @property
     def certificate(self):
-        return self._certificate
+        pass
 
     @certificate.setter
     def certificate(self, certificate):
-        if isinstance(certificate, (str, bytes)):
-            try:
-                b64decode(certificate)
-            except BinasciiError:
-                raise ValueError("certificate is not a valid base64 string")
-            self._certificate = certificate
-        else:
-            raise TypeError("certificate should be a base64 string")
+        pass
 
     def element(self):
         """Returns XML element"""
-        dk = etree.Element("DeliveryKey", nsmap=NSMAP)
-        data = etree.SubElement(
-            dk, "{{{ds}}}X509Data".format(ds=DS), nsmap=NSMAP
-        )
-        cert = etree.SubElement(
-            data, "{{{ds}}}X509Certificate".format(ds=DS), nsmap=NSMAP
-        )
-        cert.text = self.certificate
-
-        return dk
+        pass
 
     @staticmethod
     def parse(xml):
@@ -103,46 +83,15 @@ class DocumentKey():
 
     @property
     def cipher_value(self):
-        return self._cipher_value
+        pass
 
     @cipher_value.setter
     def cipher_value(self, cipher_value):
-        if isinstance(cipher_value, (str, bytes)):
-            try:
-                b64decode(cipher_value)
-            except BinasciiError:
-                raise ValueError("cipher_value is not a valid base64 string")
-            self._cipher_value = cipher_value
-        else:
-            raise TypeError("cipher_value should be a base64 string")
+        pass
 
     def element(self):
         """Returns XML element"""
-        dk = etree.Element("DocumentKey", nsmap=NSMAP)
-        dk.set("Algorithm", CONTENT_KEY_WRAPPING_ALGORITHM)
-
-        data = etree.SubElement(
-            dk, "Data", nsmap=NSMAP
-        )
-        secret = etree.SubElement(
-            data, "{{{pskc}}}Secret".format(pskc=PSKC), nsmap=NSMAP
-        )
-        ev = etree.SubElement(
-            secret, "{{{pskc}}}EncryptedValue".format(pskc=PSKC), nsmap=NSMAP
-        )
-        em = etree.SubElement(
-            ev, "{{{enc}}}EncryptionMethod".format(enc=ENC), nsmap=NSMAP
-        )
-        em.set("Algorithm", DOCUMENT_KEY_WRAPPING_ALGORITHM)
-        cd = etree.SubElement(
-            ev, "{{{enc}}}CipherData".format(enc=ENC), nsmap=NSMAP
-        )
-        cv = etree.SubElement(
-            cd, "{{{enc}}}CipherValue".format(enc=ENC), nsmap=NSMAP
-        )
-        cv.text = self.cipher_value
-
-        return dk
+        pass
 
     @staticmethod
     def parse(xml):
@@ -170,40 +119,15 @@ class MACMethod():
 
     @property
     def cipher_value(self):
-        return self._cipher_value
+        pass
 
     @cipher_value.setter
     def cipher_value(self, cipher_value):
-        if isinstance(cipher_value, (str, bytes)):
-            try:
-                b64decode(cipher_value)
-            except BinasciiError:
-                raise ValueError("cipher_value is not a valid base64 string")
-            self._cipher_value = cipher_value
-        else:
-            raise TypeError("cipher_value should be a base64 string")
+        pass
 
     def element(self):
         """Returns XML element"""
-        dk = etree.Element("MACMethod", nsmap=NSMAP)
-        dk.set("Algorithm", ENCRYPTED_KEY_MAC_ALGORITHM)
-
-        key = etree.SubElement(
-            dk, "Key", nsmap=NSMAP
-        )
-        em = etree.SubElement(
-            key, "{{{enc}}}EncryptionMethod".format(enc=ENC), nsmap=NSMAP
-        )
-        em.set("Algorithm", DOCUMENT_KEY_WRAPPING_ALGORITHM)
-        cd = etree.SubElement(
-            key, "{{{enc}}}CipherData".format(enc=ENC), nsmap=NSMAP
-        )
-        cv = etree.SubElement(
-            cd, "{{{enc}}}CipherValue".format(enc=ENC), nsmap=NSMAP
-        )
-        cv.text = self.cipher_value
-
-        return dk
+        pass
 
     @staticmethod
     def parse(xml):
@@ -239,49 +163,31 @@ class DeliveryData(CPIXComparableBase):
 
     @property
     def delivery_key(self):
-        return self._delivery_key
+        pass
 
     @delivery_key.setter
     def delivery_key(self, delivery_key):
-        if isinstance(delivery_key, DeliveryKey):
-            self._delivery_key = delivery_key
-        else:
-            raise TypeError("delivery_key should be a DeliveryKey")
+        pass
 
     @property
     def document_key(self):
-        return self._document_key
+        pass
 
     @document_key.setter
     def document_key(self, document_key):
-        if isinstance(document_key, DocumentKey):
-            self._document_key = document_key
-        else:
-            raise TypeError("document_key should be a DocumentKey")
+        pass
 
     @property
     def mac_method(self):
-        return self._mac_method
+        pass
 
     @mac_method.setter
     def mac_method(self, mac_method):
-        if mac_method is None:
-            return
-        if isinstance(mac_method, MACMethod):
-            self._mac_method = mac_method
-        else:
-            raise TypeError("mac_method should be a MACMethod")
+        pass
 
     def element(self):
         """Returns XML element"""
-        el = etree.Element("DeliveryData", nsmap=NSMAP)
-
-        el.append(self.delivery_key.element())
-        el.append(self.document_key.element())
-        if self.mac_method is not None:
-            el.append(self.mac_method.element())
-
-        return el
+        pass
 
     @staticmethod
     def parse(xml):

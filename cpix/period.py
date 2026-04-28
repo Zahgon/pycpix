@@ -11,14 +11,10 @@ class PeriodList(CPIXListBase):
     """List of Periods"""
 
     def check(self, value):
-        if not isinstance(value, Period):
-            raise TypeError("{} is not a Period".format(value))
+        pass
 
     def element(self):
-        el = etree.Element("ContentKeyPeriodList", nsmap=NSMAP)
-        for period in self:
-            el.append(period.element())
-        return el
+        pass
 
     @staticmethod
     def parse(xml):
@@ -66,77 +62,39 @@ class Period(CPIXComparableBase):
 
     @property
     def id(self):
-        return self._id
+        pass
 
     @id.setter
     def id(self, id):
-        if isinstance(id, str):
-            self._id = id
-        else:
-            raise TypeError("id should be a string")
+        pass
 
     @property
     def index(self):
-        return self._index
+        pass
 
     @index.setter
     def index(self, index):
-        if index is not None:
-            if self.start is not None or self.end is not None:
-                raise ValueError(
-                    "index is mutually exclusive with start and end")
-            if isinstance(index, int):
-                self._index = index
-            else:
-                raise TypeError("index should be a int")
+        pass
 
     @property
     def start(self):
-        return self._start
+        pass
 
     @start.setter
     def start(self, start):
-        if start is not None:
-            if self.index is not None:
-                raise ValueError("start is mutually exclusive with index")
-            if isinstance(start, datetime):
-                self._start = start
-            else:
-                # if not passed a datetime, try to parse it
-                try:
-                    self._start = parse_datetime(start)
-                except Exception:
-                    raise TypeError("start should be a datetime")
+        pass
 
     @property
     def end(self):
-        return self._end
+        pass
 
     @end.setter
     def end(self, end):
-        if end is not None:
-            if self.index is not None:
-                raise ValueError("end is mutually exclusive with index")
-            if isinstance(end, datetime):
-                self._end = end
-            else:
-                # if not passed a datetime, try to parse it
-                try:
-                    self._end = parse_datetime(end)
-                except Exception:
-                    raise TypeError("end should be a datetime")
+        pass
 
     def element(self):
         """Returns XML element"""
-        el = etree.Element("ContentKeyPeriod", nsmap=NSMAP)
-        el.set("id", str(self.id))
-        if self.index is not None:
-            el.set("index", str(self.index))
-        if self.start is not None:
-            el.set("start", datetime_isoformat(self.start))
-        if self.end is not None:
-            el.set("end", datetime_isoformat(self.end))
-        return el
+        pass
 
     @staticmethod
     def parse(xml):

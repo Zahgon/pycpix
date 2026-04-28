@@ -69,16 +69,7 @@ def validate(xml):
 
     Returns a tuple of valid true/false and if false the error(s)
     """
-    if isinstance(xml, (str, bytes)):
-        xml = etree.fromstring(xml)
-    if not isinstance(xml, etree._Element):
-        raise TypeError("not valid xml")
-
-    try:
-        CPIX_SCHEMA.assertValid(xml)
-    except etree.DocumentInvalid as e:
-        return (False, e)
-    return (True, "")
+    pass
 
 
 from .delivery_data import DeliveryData, DeliveryDataList, DeliveryKey,\

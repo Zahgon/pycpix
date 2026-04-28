@@ -39,11 +39,7 @@ class CPIXComparableBase(ABC):
         """
         Pretty print XML
         """
-        if "pretty_print" not in kwargs:
-            kwargs["pretty_print"] = True
-        if "encoding" not in kwargs:
-            kwargs["encoding"] = "utf-8"
-        return etree.tostring(self.element(), **kwargs)
+        pass
 
     # Abstract methods element and parse must be overriden
     @abstractmethod
@@ -84,19 +80,15 @@ class CPIXListBase(MutableSequence, CPIXComparableBase):
         del self.list[index]
 
     def insert(self, index, value):
-        self.check(value)
-        self.list.insert(index, value)
+        pass
 
     @property
     def list(self):
-        return self._list
+        pass
 
     @list.setter
     def list(self, l):
-        if not isinstance(l, list):
-            raise TypeError("must be a list")
-        elif all([self.check(x) for x in l]):
-            self._list = l
+        pass
 
     # Abstract method check must be overriden
     @abstractmethod
